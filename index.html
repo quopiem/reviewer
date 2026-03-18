@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Entrance Exam Reviewer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- Headers -->
+        <header>
+            <h1><i class="fas fa-graduation-cap"></i> GOOD LUCK GAB</h1>
+            <p>Your Ultimate College Entrance Reviewer</p>
+        </header>
+
+        <!-- Subject Selection Screen -->
+        <div id="subject-selection" class="screen active">
+            <h2>Select a Subject needed to Review</h2>
+            <div class="subject-cards">
+                <div class="card english" onclick="startReview('english')">
+                    <i class="fas fa-book-open"></i>
+
+                    <h3>English</h3>
+                    <p>Grammar, Parts of Speech, Synonyms</p>
+                </div>
+                <div class="card math" onclick="startReview('math')">
+                    <i class="fas fa-calculator"></i>
+                    <h3>Mathematics</h3>
+                    <p>Algebra, Geometry, Fractions</p>
+                </div>
+                <div class="card science" onclick="startReview('science')">
+                    <i class="fas fa-flask"></i>
+                    <h3>Science</h3>
+                    <p>Biology, Earth Science, Chemicals</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-screen" class="screen hidden">
+            <div class="quiz-header">
+                <span id="current-subject">Subject</span>
+                <span id="question-progress">1 / 10</span>
+            </div>
+            
+            <div class="question-container">
+                <h3 id="question-text">Question goes here...</h3>
+                <div id="options-container" class="options-grid">
+                    <!-- Options will be injected here -->
+                </div>
+            </div>
+
+            <div class="quiz-controls">
+                <button id="next-btn" onclick="nextQuestion()" disabled>Next <i class="fas fa-arrow-right"></i></button>
+                <button id="exit-btn" onclick="returnHome()">Exit Review</button>
+            </div>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="result-screen" class="screen hidden">
+            <div class="result-content">
+                <i class="fas fa-trophy result-icon"></i>
+                <h2>Review Complete!</h2>
+                <div class="score-display">
+                    <span id="final-score">0</span> / <span id="total-questions">0</span>
+                </div>
+                <p id="feedback-message">Great job!</p>
+                <button class="primary-btn" onclick="returnHome()">Review Another Subject</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
